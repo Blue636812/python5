@@ -509,7 +509,6 @@
 
 # l1=[1,2,3,4,5]
 # l2=[1,2,6,4,5]
-
 # m=l1+l2
 # m.sort()
 # # print(m)
@@ -533,3 +532,340 @@
 #      print(0)
 # else:
 #     print(1+(num-1)%9)
+
+# num=[1,2,3,4,5]
+# def containsDuplicate(nums):
+#     seen = set()
+#     for num in nums:
+#         if num in seen:
+#             return True
+#         seen.add(num)
+#     return False
+# print(containsDuplicate(num))
+
+# num=[1,2,2,3,4,4,5]
+# for i in num:
+#     if num.count(i)==1:
+#         print(i)
+        
+# price=[7,1,5,3,6,4]
+# def maxProfit(prices):
+#     min_price = float('inf')
+#     max_profit = 0
+#     for price in prices:
+#         if price < min_price:
+#             min_price = price
+#         elif price - min_price > max_profit:
+#             max_profit = price - min_price
+#     return max_profit  
+# print(maxProfit(price)) 
+
+# mark=int(input("enter the mark="))
+# if mark>=40:
+#     result="pass"
+# else:    result="fail"
+# print(result)
+
+# Convert Celsius to Fahrenheit
+
+# for celcius in range(0, 101, 10):
+#     fahrenheit=(celcius*9/5)+32
+#     print(celcius,"-",fahrenheit,end=",")
+
+     
+# class BankAccount:
+#     def __init__(self,name,balance):
+#         self.name=name
+#         self._balance=balance 
+#     def deposit(self,amount):
+#         self._balance+=amount
+#         print("Deposit successful. Current balance:",self._balance)
+#     def withdraw(self,amount):
+#         if amount<=self._balance:
+#             self._balance-=amount
+#             print("Withdrawal successful. Current balance:",self._balance)
+#         else:
+#             print("Insufficient balance.")
+
+#     def show_balance(self):
+#         print("Current balance:",self._balance)
+        
+
+# class SavingsAcc(BankAccount):
+#     def withdraw(self,amount):
+#         if amount<=self.__balance:
+#             self.__balance-=amount
+#             print("Withdrawal from savings account:",self.__balance)
+#         else:
+#             print("Insufficient balance.")
+
+# class CurrentAcc(BankAccount):
+#     def withdraw(self,amount):
+#         if amount<=self.__balance:
+#             self.__balance-=amount
+#             print("Withdrawal from current account:",self.__balance)
+#         else:
+#             print("Insufficient balance.")
+
+
+
+# name=input("enter the name:")
+# balance=int(input("enter the balance"))
+# print("1.savings account 2.current account")
+# account_type=int(input("enter the account type:"))
+# if account_type==1:
+#     s=SavingsAcc(name,balance)
+# elif account_type==2:
+#     s=CurrentAcc(name,balance)
+
+
+# s=BankAccount(name,balance)
+# while True:
+#     print("\n1.deposit 2.withdraw 3.check balance 4.exit")
+#     choice=int(input("Enter your choice:"))
+#     if choice==1:
+#         amount=int(input("Enter the amount to deposit:"))
+#         s.deposit(amount)
+#     elif choice==2:
+#         amount=int(input("Enter the amount to withdraw:"))
+#         s.withdraw(amount)
+#     elif choice==3:
+#         s.show_balance()
+#     elif choice==4:
+#         print("Thank you for using our service.")
+#         break
+#     else:
+#         print("Invalid choice. Please try again.")
+
+
+# from sklearn.naive_bayes import abstractmethod
+# from abc import ABC
+
+# class shape(ABC):
+#     @abstractmethod
+#     def area(self):
+#         pass
+
+# class square(shape):
+#     def __init__(self,side):
+#         self.side=side
+#     def area(self):
+#         self.side*self.side
+        
+# class circle(shape):
+#     def __init__(self,r):
+#         self.radius=r
+#     def area(self):
+#         3.14*self.radius*self.radius
+
+# square=square(2)
+# circle=circle(3)
+# print("area of square:",square.area())
+# print("area of circle:",circle.area())
+  
+# from abc import ABC, abstractmethod
+
+# #Abstract Class
+# class Vehicle(ABC):
+#     def __init__(self, number, total_seats):
+#         self.number = number
+#         self.total_seats = total_seats
+
+#     @abstractmethod
+#     def calculate_fare(self):
+#         pass
+
+#     def show_details(self):
+#         print("Bus Number:", self.number)
+#         print("Total Seats:", self.total_seats)
+
+
+# #LuxuryBus
+# class LuxuryBus(Vehicle):
+#     def calculate_fare(self):
+#         return 500
+
+
+# #OrdinaryBus
+# class OrdinaryBus(Vehicle):
+#     def calculate_fare(self):
+#         return 200
+
+
+# #Seat Manager 
+# class SeatManager:
+#     def __init__(self, total_seats):
+#         self.__total_seats = total_seats
+#         self.__booked = []
+
+#     def book_seat(self):
+#         if len(self.__booked) < self.__total_seats:
+#             seat_no = len(self.__booked) + 1
+#             self.__booked.append(seat_no)
+            
+
+# from abc import ABC, abstractmethod
+
+# #Abstract Class
+# class Vehicle(ABC):
+#     def __init__(self, number, total_seats):
+#         self.number = number
+#         self.total_seats = total_seats
+
+#     @abstractmethod
+#     def calculate_fare(self):
+#         pass
+
+#     def show_details(self):
+#         print("Bus Number:", self.number)
+#         print("Total Seats:", self.total_seats)
+
+
+# #LuxuryBus
+# class LuxuryBus(Vehicle):
+#     def calculate_fare(self):
+#         return 500
+
+
+# # STEP 7: OrdinaryBus
+# class OrdinaryBus(Vehicle):
+#     def calculate_fare(self):
+#         return 200
+
+
+# #Seat Manager (Encapsulation)
+# class SeatManager:
+#     def __init__(self, total_seats):
+#         self.__total_seats = total_seats
+#         self.__booked = []
+
+#     def book_seat(self):
+#         if len(self.__booked) < self.__total_seats:
+#             seat_no = len(self.__booked) + 1
+#             self.__booked.append(seat_no)
+#             return seat_no
+#         else:
+#             return None
+
+#     def cancel_seat(self, seat_no):
+#         if seat_no in self.__booked:
+#             self.__booked.remove(seat_no)
+#             print("Seat", seat_no, "cancelled successfully.")
+#         else:
+#             print("Invalid seat number!")
+
+#     def available_seats(self):
+#         return self.__total_seats - len(self.__booked)
+
+
+# #Passenger Class
+# class Passenger:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+
+#     def show(self):
+#         print("Passenger Name:", self.name)
+#         print("Age:", self.age)
+
+
+# #Ticket Class
+# class Ticket:
+#     def __init__(self, passenger, bus, seat, fare):
+#         self.passenger = passenger
+#         self.bus = bus
+#         self.seat = seat
+#         self.fare = fare
+
+#     def show_ticket(self):
+#         print("\n------ TICKET ------")
+#         self.passenger.show()
+#         print("Bus Number:", self.bus.number)
+#         print("Seat Number:", self.seat)
+#         print("Fare:", self.fare)
+#         print("--------------------")
+
+# print("Select Bus Type")
+# print("1. Luxury Bus")
+# print("2. Ordinary Bus")
+
+# choice = int(input("Enter choice: "))
+
+# if choice == 1:
+#     bus = LuxuryBus("TN01LB1234", 5)
+# else:
+#     bus = OrdinaryBus("TN01OB5678", 5)
+
+# seat_manager = SeatManager(bus.total_seats)
+# tickets = []
+
+# while True:
+#     print("\n1. Available Seats")
+#     print("2. Book Seat")
+#     print("3. Cancel Seat")
+#     print("4. Show Tickets")
+#     print("5. Exit")
+
+#     option = int(input("Enter option: "))
+
+#     if option == 1:
+#         print("Available Seats:", seat_manager.available_seats())
+
+#     elif option == 2:
+#         name = input("Enter passenger name: ")
+#         age = int(input("Enter age: "))
+
+#         seat = seat_manager.book_seat()
+
+#         if seat is None:
+#             print("Bus Full!")
+#         else:
+#             passenger = Passenger(name, age)
+#             fare = bus.calculate_fare()
+#             ticket = Ticket(passenger, bus, seat, fare)
+#             tickets.append(ticket)
+#             ticket.show_ticket()
+
+#     elif option == 3:
+#         seat_no = int(input("Enter seat number to cancel: "))
+#         seat_manager.cancel_seat(seat_no)
+
+#     elif option == 4:
+#         if not tickets:
+#             print("No tickets booked yet.")
+#         else:
+#             for t in tickets:
+#                 t.show_ticket()
+
+#     elif option == 5:
+#         print("Thank you!")
+#         break
+
+#     else:
+#         print("Invalid choice!")
+
+
+# pascal triangle
+# num_row=int(input("enter the number of rows:"))
+# triangle = []
+# for i in range(num_row):
+#     row=[1]*(i+1)
+#     for j in range(1,i):
+#         row[j]=triangle[i-1][j-1]+triangle[i-1][j]
+#     triangle.append(row)
+# print(triangle)
+            
+# s=input("Enter the Roman numeral:")
+# roman = {
+#             'I': 1, 'V': 5, 'X': 10,
+#             'L': 50, 'C': 100,
+#             'D': 500, 'M': 1000
+#         }
+# total = 0
+# for i in range(len(s)):
+#             if i < len(s) - 1 and roman[s[i]] < roman[s[i + 1]]:
+#                 total -= roman[s[i]]
+#             else:
+#                 total += roman[s[i]]
+        
+# print(total) 
